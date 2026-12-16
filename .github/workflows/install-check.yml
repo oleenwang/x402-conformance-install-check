@@ -12,7 +12,7 @@ jobs:
   conformance:
     runs-on: ubuntu-latest
     steps:
-      - uses: oleenwang/x402-conformance@node24-test
+      - uses: oleenwang/x402-conformance@v1
         id: conformance
         with:
           endpoint: 'https://47.85.56.25.sslip.io/v1/text/extract'
