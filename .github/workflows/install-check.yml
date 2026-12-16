@@ -1,0 +1,24 @@
+name: install check
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: oleenwang/x402-conformance@v1
+        with:
+          endpoint: 'https://47.85.56.25.sslip.io/v1/text/extract'
+          method: POST
+          fail-on: critical
+          format: table
+      - name: verdict
+        run: |
+          echo "verdict: ${{ steps.conformance.outputs.verdict }}"
+          echo "passed:  ${{ steps.conformance.outputs.passed }}"
