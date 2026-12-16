@@ -13,6 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: oleenwang/x402-conformance@v1
+        id: conformance
         with:
           endpoint: 'https://47.85.56.25.sslip.io/v1/text/extract'
           method: POST
@@ -22,3 +23,4 @@ jobs:
         run: |
           echo "verdict: ${{ steps.conformance.outputs.verdict }}"
           echo "passed:  ${{ steps.conformance.outputs.passed }}"
+          echo "${{ steps.conformance.outputs.result }}" | python3 -c "import json,sys; d=json.load(sys.stdin); print('result:', d['passed'], '/', d['total'], d['counts'])"
