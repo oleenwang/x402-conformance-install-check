@@ -1,4 +1,4 @@
-name: install check
+name: install check final
 
 on:
   push:
